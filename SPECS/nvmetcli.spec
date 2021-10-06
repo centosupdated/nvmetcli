@@ -2,11 +2,12 @@ Name:           nvmetcli
 License:        ASL 2.0
 Group:          Applications/System
 Summary:        An adminstration shell for NVMe storage targets
-Version:        0.6
-Release:        2%{?dist}
+Version:        0.7
+Release:        3%{?dist}
 URL:            ftp://ftp.infradead.org/pub/nvmetcli/
 Source:         ftp://ftp.infradead.org/pub/nvmetcli/%{name}-%{version}.tar.gz
-Patch0:         0001-Support-python3-dictionary-access.patch
+Patch0:         0001-Documentation-fix-typo.patch
+Patch1:         0002-nvmetcli-don-t-remove-ANA-Group-1-on-clear.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel python3-setuptools systemd-units asciidoc xmlto
 Requires:       python3-configshell python3-kmod
@@ -22,6 +23,7 @@ as well as saving / restoring the configuration to / from a json file.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
 
 %build
 %{__python3} setup.py build
@@ -56,6 +58,15 @@ install -m 644 Documentation/nvmetcli.8.gz %{buildroot}%{_mandir}/man8/
 %{_mandir}/man8/nvmetcli.8.gz
 
 %changelog
+* Wed Apr 28 2021 Maurizio Lombardi <mlombard@redhat.com> - 0.7-3
+- Fix a failure when executing a clear command
+
+* Thu Apr 22 2021 Maurizio Lombardi <mlombard@redhat.com> - 0.7-1
+- Fix typo in the documentation
+
+* Thu Apr 22 2021 Maurizio Lombardi <mlombard@redhat.com> - 0.7-1
+- Update to the latest version
+
 * Fri Sep 14 2018 Maurizio Lombardi <mlombard@redhat.com> - 0.6-2
 - Support python3 dictionary access.
 
